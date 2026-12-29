@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=iPhone Master
+GenericName=iPhone manager
+GenericName[es]=Gestor de iPhone
+Comment=Mirror, control and manage an iPhone over USB
+Comment[es]=Ver, controlar y gestionar un iPhone por USB
+Exec=iphone-master
+Icon=iphone-master
+Terminal=false
+Categories=Utility;Qt;
+Keywords=iphone;ios;airdrop;icloud;mirroring;pantalla;backup;
+StartupWMClass=iphone-master

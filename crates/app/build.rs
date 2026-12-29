@@ -1,0 +1,61 @@
+use cxx_qt_build::{CxxQtBuilder, QmlModule};
+
+fn main() {
+    CxxQtBuilder::new_qml_module(
+        QmlModule::new("com.iphonemaster.app")
+            .version(1, 0)
+            .qml_files([
+                "qml/Main.qml",
+                "qml/Theme.qml",
+                "qml/Highlight.qml",
+                "qml/TextButton.qml",
+                "qml/Meter.qml",
+                "qml/RuledRow.qml",
+                "qml/NavRow.qml",
+                "qml/SectionGroup.qml",
+                "qml/ScreenPage.qml",
+                "qml/FilesPage.qml",
+                "qml/BackupsPage.qml",
+                "qml/AirDropPage.qml",
+                "qml/AccountPage.qml",
+                "qml/Field.qml",
+                "qml/PhoneViewer.qml",
+                "qml/MapView.qml",
+                "qml/DeviceReport.qml",
+                "qml/MaintenanceSection.qml",
+                "qml/ConsolePage.qml",
+                "qml/ReceivedRow.qml",
+                "qml/ReceivedPopup.qml",
+                "qml/ExtraPage.qml",
+                "qml/LabOp.qml",
+                "qml/LabNote.qml",
+                "qml/LabList.qml",
+                "qml/ItemRow.qml",
+                "qml/ToggleRow.qml",
+                "qml/ChoiceRow.qml",
+                "qml/ConfirmButton.qml",
+                "qml/Spark.qml",
+                "qml/AirDropCard.qml",
+                "qml/ExtraApps.qml",
+                "qml/ExtraProcesses.qml",
+                "qml/ExtraHome.qml",
+                "qml/ExtraChat.qml",
+                "qml/ExtraClipboard.qml",
+                "qml/ExtraLocation.qml",
+                "qml/ExtraSettings.qml",
+                "qml/ExtraConditions.qml",
+                "qml/ExtraMonitor.qml",
+                "qml/ExtraNetwork.qml",
+                "qml/ExtraCrashes.qml",
+                "qml/ExtraReceived.qml",
+                "qml/ExtraPrepare.qml",
+            ]),
+    )
+    .qrc("assets/icons.qrc")
+    .qt_module("Gui")
+    .qt_module("Qml")
+    .qt_module("Quick")
+    .qt_module("QuickControls2")
+    .files(["src/bridge.rs"])
+    .build();
+}

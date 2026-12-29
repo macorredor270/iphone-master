@@ -1,0 +1,33 @@
+# owly at the commit that added the JSON interface iPhone Master uses (after 0.5.0),
+# announced as an iPhone instead of "Linux". Based on upstream's packaging/arch/owly.
+pkgname=owly
+pkgver=0.5.0
+pkgrel=4
+pkgdesc="AirDrop's Wi-Fi radio on Linux (iPhone Master build)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/t4t5/owly"
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'dbus' 'systemd' 'polkit' 'networkmanager' 'iproute2' 'iputils' 'util-linux')
+makedepends=('cargo' 'git')
+options=('!lto' '!debug')
+install=owly.install
+source=("git+${url}.git#commit=b611c3024924cf9fa20a048dfeaaafd3ce1e39c2")
+sha256sums=('SKIP')
+
+prepare() {
+  cd owly
+  sed -i 's/config.model_name = "Linux".into();/config.model_name = "iPhone18,1".into();/' \
+    crates/owly-cli/src/airdrop.rs
+  grep -q 'model_name = "iPhone18,1"' crates/owly-cli/src/airdrop.rs
+  cargo fetch --locked
+}
+
+build() {
+  cd owly
+  CARGO_TARGET_DIR="$srcdir/target" cargo build --frozen --release -p owlyd -p owly-cli
+}
+
+package() {
+  cd owly
+  DESTDIR="$pkgdir" TARGET="$srcdir/target" packaging/install.sh owly
+}

@@ -1,0 +1,22 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file alias="mac-iso.svg">icons/mac-iso.svg</file>
+        <file alias="bat.svg">icons/bat.svg</file>
+        <file alias="bat-charging.svg">icons/bat-charging.svg</file>
+        <file alias="check.svg">icons/check.svg</file>
+        <file alias="copy.svg">icons/copy.svg</file>
+        <file alias="display.svg">icons/display.svg</file>
+        <file alias="download.svg">icons/download.svg</file>
+        <file alias="file.svg">icons/file.svg</file>
+        <file alias="info.svg">icons/info.svg</file>
+        <file alias="power.svg">icons/power.svg</file>
+        <file alias="pulse.svg">icons/pulse.svg</file>
+        <file alias="refresh.svg">icons/refresh.svg</file>
+        <file alias="shield.svg">icons/shield.svg</file>
+        <file alias="terminal.svg">icons/terminal.svg</file>
+        <file alias="wired.svg">icons/wired.svg</file>
+        <file alias="wifi.svg">icons/wifi.svg</file>
+        <file alias="lock.svg">icons/lock.svg</file>
+        <file alias="image.svg">icons/image.svg</file>
+    </qresource>
+</RCC>

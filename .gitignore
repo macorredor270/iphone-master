@@ -1,0 +1,14 @@
+target/
+/build
+**/*.rs.bk
+*.pdb
+.DS_Store
+.qmlls.ini
+*.AppImage
+*.flatpak
+
+# makepkg output
+/packaging/owly/owly/
+/packaging/owly/src/
+/packaging/owly/pkg/
+*.pkg.tar.zst

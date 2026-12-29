@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ios-core",
+    "crates/ios-sideload",
+    "crates/ios-airdrop",
+    "crates/ios-icloud",
+    "crates/app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+tokio = { version = "1.44", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = "0.4"
+thiserror = "2.0"
+plist = "1.7"
+futures = "0.3"
+idevice = { version = "0.1.69", features = [
+    "usbmuxd",
+    "pair",
+    "diagnostics_relay",
+    "syslog_relay",
+    "companion_proxy",
+    "mobileactivationd",
+    "afc",
+    "house_arrest",
+    "installation_proxy",
+    "mobilebackup2",
+    "core_device",
+    "core_device_proxy",
+    "display_stream",
+    "rsd",
+    "tunnel_tcp_stack",
+    "dvt",
+    "screenshotr",
+    "location_simulation",
+    "debug_proxy",
+    "mobile_image_mounter",
+    "springboardservices",
+    "crashreportcopymobile",
+    "pcapd",
+    "amfi",
+    "tss",
+    "sysmontap",
+    "graphics",
+    "condition_inducer",
+] }
+uuid = { version = "1.16", features = ["v4"] }
+cxx = "1.0"
+cxx-qt = "0.10"
+cxx-qt-lib = { version = "0.10", features = ["qt_full", "link_qt_object_files"] }
+cxx-qt-build = { version = "0.10", features = ["link_qt_object_files"] }

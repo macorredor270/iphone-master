@@ -1,0 +1,14 @@
+post_install() {
+  # Makes NetworkManager leave owly's own interfaces alone; touches no connection.
+  if systemctl is-active --quiet NetworkManager; then
+    nmcli general reload conf
+  fi
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  systemctl stop owlyd.service
+}

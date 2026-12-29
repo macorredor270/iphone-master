@@ -1,0 +1,27 @@
+[package]
+name = "iphone-master"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "iphone-master"
+path = "src/main.rs"
+
+[dependencies]
+ios-core = { path = "../ios-core" }
+ios-sideload = { path = "../ios-sideload" }
+ios-airdrop = { path = "../ios-airdrop" }
+ios-icloud = { path = "../ios-icloud" }
+tokio.workspace = true
+serde_json.workspace = true
+cxx.workspace = true
+cxx-qt.workspace = true
+cxx-qt-lib.workspace = true
+chrono.workspace = true
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+gstreamer = "0.25"
+gstreamer-app = "0.25"
+
+[build-dependencies]
+cxx-qt-build.workspace = true
